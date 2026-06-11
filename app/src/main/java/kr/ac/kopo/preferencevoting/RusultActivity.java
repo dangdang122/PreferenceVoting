@@ -27,13 +27,31 @@ public class RusultActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
+        TextView textTitle;
+        ImageView imgv;
         Intent intent = getIntent();
+        int[] imgResArr = {R.drawable.idol01, R.drawable.idol02, R.drawable.idol03, R.drawable.idol04, R.drawable.idol05, R.drawable.idol06, R.drawable.idol07, R.drawable.idol08, R.drawable.idol09};
         int[] voteCount = intent.getIntArrayExtra("voteCount");
         String[] idolNameArr = intent.getStringArrayExtra("idolNameArr");
 
         TextView[] textArr = new TextView[idolNameArr.length];
         RatingBar[] ratingArr = new RatingBar[idolNameArr.length];
+
+        textTitle = findViewById(R.id.text_title);
+        imgv = findViewById(R.id.imgv);
+
+        int maxIndex = 0;
+        int maxValue = voteCount[0];
+
+        for (int i = 1; i < voteCount.length; i++) {
+            if(voteCount[i] > maxValue){
+                maxValue = voteCount[i];
+                maxIndex = i;
+            }
+        }
+
+        textTitle.setText(idolNameArr[maxIndex]);
+        imgv.setImageResource(imgResArr[maxIndex]);
 
         int[] textIdArr = {R.id.text1,R.id.text2,R.id.text3,R.id.text4,R.id.text5,R.id.text6,R.id.text7,R.id.text8,R.id.text9};
         int[] ratingIdArr = {R.id.rating1, R.id.rating2, R.id.rating3, R.id.rating4, R.id.rating5, R.id.rating6, R.id.rating7, R.id.rating8, R.id.rating9};
